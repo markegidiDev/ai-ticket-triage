@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "summary",
+    "category",
+    "suggested_priority",
+    "suggested_assignee",
+    "tags",
+    "confidence"
+  ],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 500
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "BILLING",
+        "BUG",
+        "FEATURE_REQUEST",
+        "ACCOUNT",
+        "OTHER"
+      ]
+    },
+    "suggested_priority": {
+      "type": "string",
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "suggested_assignee": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 30
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    }
+  }
+}
